@@ -1,39 +1,20 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-09-04",
+  "updated": "2026-12-25",
   "archiveSince": "2026",
   "profile": {
     "name": "冯晨曦",
     "handle": "Ellinston",
     "status": "公开档案 · 持续更新",
-    "intro": "我是冯晨曦，一名学习自动化与机器人方向的工科学生。这里不记录每日流水账，只在项目形成阶段性成果后，留下时间、判断、结果和可追溯的来源。"
+    "intro": "我在学自动化和机器人。这里放电机实验、日常小工具和几次改变做法的记录。点开项目可以看源码或当时留下的公开记录。"
   },
   "projects": [
     {
-      "id": "agent-kit",
-      "title": "Agent Kit 与个人 AI 工作台",
-      "status": "持续迭代",
-      "period": "2026.08 — NOW",
-      "summary": "用 Markdown 维护项目上下文、工作流与 Skills，并完成可读取真实仓库关系和运行记录的本地 Console；它也是这份公开档案的唯一事实源。",
-      "tags": [
-        "AI Agent",
-        "Context",
-        "Workflow",
-        "Node.js"
-      ],
-      "links": [
-        {
-          "label": "公开档案历史",
-          "url": "https://github.com/Ellinston/Ellinston.github.io/commits/main/data/portfolio.json"
-        }
-      ]
-    },
-    {
       "id": "gm6020",
-      "title": "GM6020 云台电机控制",
+      "title": "GM6020 单轴速度环",
       "status": "持续迭代",
       "period": "2026.07 — NOW",
-      "summary": "从 CAN 通信、反馈解析和 VOFA 观测起步，完成单轴速度 PI 与位置外环实测；双轴模块已通过主机测试和 ARM GCC 编译，实机联调仍在推进。",
+      "summary": "我用 STM32H723 的 FDCAN2 读取反馈，把目标、转速和 PI 两项一起送到串口。这里可以看到一次 5 秒速度实验如何开始、运行和退出。",
       "tags": [
         "STM32",
         "CAN",
@@ -48,16 +29,34 @@
       ]
     },
     {
-      "id": "codex-workbench",
-      "title": "Codex Taskboard × Dream Skin 工作台",
-      "status": "待回归",
-      "period": "2026.08 — NOW",
-      "summary": "把任务看板、Codex 会话与视觉主题收敛到一个可重复启动的 Windows 工作入口；已验证关闭窗口后的统一恢复链路，登录自启壁纸仍待真实重启回归。",
+      "id": "f407-motor",
+      "title": "F407 从云台到 M3508",
+      "status": "实验中",
+      "period": "2026.11",
+      "summary": "早期用双 GM6020 观察静态找平。现在主循环接入 M3508 和 C620，先处理停机，再算速度环。固件编译链接通过，三组主机测试仍有问题。",
       "tags": [
-        "Codex",
-        "Windows",
-        "Automation",
-        "Electron"
+        "STM32F407",
+        "CAN",
+        "M3508"
+      ],
+      "links": [
+        {
+          "label": "查看源码",
+          "url": "https://github.com/Ellinston/gimbal_control_F407"
+        }
+      ]
+    },
+    {
+      "id": "agent-kit",
+      "title": "Agent Kit 与个人 AI 工作台",
+      "status": "持续迭代",
+      "period": "2026.08 — NOW",
+      "summary": "项目说明、进度和工作流分开写。控制台扫描 Markdown 里的链接，把真实引用画成关系图，也会保留每次扫描的记录。",
+      "tags": [
+        "AI Agent",
+        "Context",
+        "Workflow",
+        "Node.js"
       ],
       "links": [
         {
@@ -77,6 +76,25 @@
         "Reading",
         "Automation",
         "UX"
+      ],
+      "links": [
+        {
+          "label": "公开档案历史",
+          "url": "https://github.com/Ellinston/Ellinston.github.io/commits/main/data/portfolio.json"
+        }
+      ]
+    },
+    {
+      "id": "codex-workbench",
+      "title": "Codex Taskboard × Dream Skin 工作台",
+      "status": "待回归",
+      "period": "2026.08 — NOW",
+      "summary": "把任务看板、Codex 会话与视觉主题收敛到一个可重复启动的 Windows 工作入口；已验证关闭窗口后的统一恢复链路，登录自启壁纸仍待真实重启回归。",
+      "tags": [
+        "Codex",
+        "Windows",
+        "Automation",
+        "Electron"
       ],
       "links": [
         {
@@ -109,7 +127,7 @@
       "title": "公开成长档案",
       "status": "原型",
       "period": "2026.09 — NOW",
-      "summary": "完成第一版视觉页面与 Agent Kit 单向发布链；用户认可界面，但长期框架仍需从“让外部人真正看见可核查的成长与作为”这一目标重新讨论。",
+      "summary": "用静态网页把项目和时间线放在一起。每条记录注明做了什么、验证到了哪一步，源码和公开记录分开链接。",
       "tags": [
         "GitHub Pages",
         "Portfolio",
